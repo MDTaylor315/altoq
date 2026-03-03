@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBackgroundColor } from "../hooks";
 import { AppText } from "../components/AppText";
 import { TYPOGRAPHY } from "../theme/typography";
+import { AppButton } from "../components/AppButton";
 
 const backgroundImage = require('../assets/img/welcome-bg.png');
 
@@ -23,14 +24,16 @@ export const WelcomeScreen = () => {
                 style={styles.background}
                 resizeMode="cover"
                 onLoad={handleImageLoaded}>
-                    
-                <View style ={[StyleSheet.absoluteFill, styles.centerContainer]}>
-                    <AppText style= {[TYPOGRAPHY.displayLarge, {textAlign: 'center'}]} >{"Conecta y\nresuelve, AltoQ"}</AppText>
-                    <AppText style= {[styles.descriptionText, {paddingTop: 10}]} >{"Encuentra profesionales de servicios listos para ayudarte\ncuando más lo necesitas"}</AppText>
+
+                <View style={[StyleSheet.absoluteFill, styles.centerContainer]}>
+                    <AppText style={[TYPOGRAPHY.displayLarge, { textAlign: 'center' }]} >{"Conecta y\nresuelve, AltoQ"}</AppText>
+                    <AppText style={[styles.descriptionText, { paddingTop: 10 }]} >{"Encuentra profesionales de servicios listos para ayudarte\ncuando más lo necesitas"}</AppText>
 
                 </View>
-                <View style = {styles.bottomContainer}>
-                    <AppText style= {[TYPOGRAPHY.labelSmall, {marginBottom: insets.bottom + 20}]} >{"AltoQ - Conecta y Resuelve"}</AppText>
+                <View style={[styles.bottomContainer, { paddingBottom: insets.bottom + 10 },]}>
+                    <AppButton title="Continuar con celular" onPress={() => console.log("hola")} variant='lightWelcome' iconName="phone" />
+                    <AppButton title="Continuar con correo" onPress={() => console.log("hola")} variant='darkWelcome' iconName="mail" />
+
                 </View>
 
             </ImageBackground>
@@ -47,19 +50,21 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'flex-end'
     },
-    centerContainer:{
+    centerContainer: {
         justifyContent: 'center',
         alignItems: 'center',
         marginTop: -250
     },
-   bottomContainer: {
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    opacity: 0.6,
-    borderTopRightRadius: 60,
-    borderTopLeftRadius: 60,
-   }, 
+    bottomContainer: {
+        minHeight: 210,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(255, 255, 255, 0.6)',
+        borderTopRightRadius: 60,
+        borderTopLeftRadius: 60,
+        paddingVertical: 30,
+        gap: 16
+    },
     descriptionText: {
         fontSize: 8,
         color: '#FFFFFF',
